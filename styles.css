@@ -1,0 +1,372 @@
+:root {
+  --pink: #f5a9b8;
+  --blue: #5bcefa;
+  --bg: whitesmoke;
+}
+
+::selection {
+  background: var(--pink);
+  color: white;
+}
+
+body {
+  margin: 0;
+  background: linear-gradient(to bottom, var(--blue), var(--pink), #ffffff, var(--pink), var(--blue));
+  background-size: 100% 400%;
+  animation: bgmove 15s ease infinite;
+}
+
+@keyframes bgmove {
+  0%, 100% {
+    background-position: 0% 0%;
+  }
+  50% {
+    background-position: 0% 100%;
+  }
+}
+
+#top {
+  height: 100vh;
+  position: relative;
+}
+
+h1,
+#scrolltext,
+.sidebox,
+.box {
+  background-color: var(--bg);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+}
+
+h1 {
+  font-family: "Coiny", sans-serif;
+  text-align: center;
+  font-size: 85px;
+  line-height: 1;
+  color: var(--pink);
+  border: 3px solid var(--pink);
+  border-radius: 25px;
+  width: fit-content;
+  margin: 0 auto;
+  padding: 16px 36px 8px 36px;
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  z-index: 100;
+  transform-origin: top center;
+  transition: top 0.3s ease, transform 0.3s ease;
+  text-shadow: 0px 3px 8px rgba(0, 0, 0, 0.25);
+}
+
+h1.small {
+  top: 15px;
+  transform: translate(-50%, 0) scale(0.6);
+}
+
+#scrolltext {
+  position: fixed;
+  top: calc(50% + 75px);
+  left: 50%;
+  transform: translateX(-50%);
+  font-family: "Bpmf Huninn", sans-serif;
+  font-size: 18px;
+  text-transform: uppercase;
+  color: var(--blue);
+  border: 2px solid var(--blue);
+  border-radius: 20px;
+  padding: 6px 18px;
+  z-index: 95;
+  transition: opacity 0.3s ease;
+}
+
+#scrolltext.hide {
+  opacity: 0;
+  pointer-events: none;
+}
+
+h2 {
+  font-family: "Coiny", sans-serif;
+  color: var(--pink);
+  text-align: center;
+  margin-top: 0;
+  padding-left: 4px;
+}
+
+p,
+ul,
+th,
+td,
+blockquote,
+figcaption {
+  font-family: "Bpmf Huninn", sans-serif;
+}
+
+p {
+  line-height: 1.4;
+}
+
+.sidebox {
+  position: fixed;
+  top: 20px;
+  width: fit-content;
+  border-radius: 20px;
+  padding: 14px 20px;
+  z-index: 90;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.35s ease;
+}
+
+.sidebox.show {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+#leftnav {
+  left: 20px;
+  border: 3px solid var(--pink);
+}
+
+#rightnav {
+  right: 20px;
+  border: 3px solid var(--blue);
+}
+
+.sidebox ul {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.sidebox a,
+footer span,
+footer a {
+  text-transform: uppercase;
+  font-size: 22px;
+  text-decoration: none;
+  display: inline-block;
+  transition: transform 0.6s ease;
+  transform-style: preserve-3d;
+}
+
+#leftnav a,
+footer span,
+footer a {
+  color: var(--blue);
+}
+
+#rightnav a {
+  color: var(--pink);
+}
+
+.sidebox a.active {
+  text-shadow: -1px 1px 3px rgba(0, 0, 0, 0.35);
+}
+
+.sidebox a:hover,
+.sidebox a:focus-visible,
+footer span:hover,
+footer a:hover,
+footer a:focus-visible {
+  transform: perspective(650px) rotateX(18deg) rotateY(-22deg);
+}
+
+main {
+  width: 100%;
+  margin: 0 auto;
+}
+
+section {
+  min-height: 110vh;
+  position: relative;
+  margin-bottom: 10vh;
+}
+
+.box {
+  width: 720px;
+  max-width: calc(100vw - 440px);
+  margin: 0 auto 12px auto;
+  padding: 20px;
+  box-sizing: border-box;
+  border-radius: 12px;
+  position: sticky;
+  top: 26vh;
+  display: flow-root;
+  transform: scale(0.92);
+  opacity: 0.85;
+  transition: transform 0.45s ease, opacity 0.45s ease, box-shadow 0.45s ease;
+}
+
+.box.big {
+  transform: scale(1.06);
+  opacity: 1;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.12);
+}
+
+.picbox {
+  float: left;
+  width: 240px;
+  margin: 0 22px 12px 0;
+  padding: 10px 10px 14px 10px;
+  background-color: white;
+  border: 2px solid var(--pink);
+  border-radius: 12px;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.08);
+  transform: rotate(-1.5deg);
+  transition: transform 0.3s ease;
+}
+
+.picbox:hover {
+  transform: rotate(0deg) scale(1.03);
+}
+
+.picbox img {
+  width: 100%;
+  height: auto;
+  display: block;
+  border-radius: 6px;
+}
+
+.picbox figcaption {
+  margin-top: 8px;
+  font-size: 13px;
+  color: #555;
+  text-align: center;
+}
+
+.picbox a,
+.sourcelink a {
+  color: var(--blue);
+  text-decoration: none;
+}
+
+.quotebox {
+  clear: both;
+  margin: 18px 0 0 0;
+  padding: 14px 20px;
+  background-color: rgba(245, 169, 184, 0.14);
+  border-left: 4px solid var(--pink);
+  border-radius: 0 12px 12px 0;
+  font-style: italic;
+  color: #222;
+}
+
+.quotebox cite {
+  display: block;
+  margin-top: 6px;
+  font-style: normal;
+  font-weight: bold;
+  color: var(--pink);
+  text-align: right;
+}
+
+.timetable {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0 8px;
+  margin-bottom: 18px;
+}
+
+.timetable th {
+  font-family: "Coiny", sans-serif;
+  font-size: 20px;
+  color: var(--pink);
+  text-align: left;
+  padding: 6px 14px;
+}
+
+.timetable td,
+.timelist li {
+  padding: 10px 14px;
+  font-size: 15px;
+  color: #222;
+}
+
+.timetable tbody tr:nth-child(odd) td,
+.timelist li:nth-child(odd) {
+  background-color: rgba(245, 169, 184, 0.16);
+}
+
+.timetable tbody tr:nth-child(even) td,
+.timelist li:nth-child(even) {
+  background-color: rgba(91, 206, 250, 0.16);
+}
+
+.timetable td:first-child {
+  font-weight: bold;
+  color: var(--blue);
+  border-radius: 10px 0 0 10px;
+  white-space: nowrap;
+}
+
+.timetable tbody tr:nth-child(even) td:first-child {
+  color: var(--pink);
+}
+
+.timetable td:last-child {
+  border-radius: 0 10px 10px 0;
+}
+
+.timelist {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.timelist li {
+  border-radius: 10px;
+  line-height: 1.4;
+}
+
+.timelist li:nth-child(odd) {
+  border-left: 4px solid var(--pink);
+}
+
+.timelist li:nth-child(even) {
+  border-left: 4px solid var(--blue);
+}
+
+.sourcelink {
+  margin: 14px 0 0 0;
+  text-align: right;
+  font-size: 14px;
+  font-weight: bold;
+}
+
+.sourcelink a:hover {
+  color: var(--pink);
+}
+
+footer {
+  width: 100%;
+  background-color: var(--bg);
+  border-top: 3px solid var(--pink);
+  padding: 12px 24px;
+  box-sizing: border-box;
+}
+
+footer ul {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+footer li:first-child,
+footer li:last-child {
+  justify-self: center;
+}
+
+footer span,
+footer a {
+  font-size: 18px;
+}
